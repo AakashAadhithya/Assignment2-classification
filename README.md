@@ -20,13 +20,17 @@ This repository is the **starter** for your Assignment-2 submission in GitHub Cl
 
 ## 📁 Repository Structure
 
-* Describe your repository structure here. Explain about overall code organization.
+1.XGBCLassifier.py has XGBCLassifier function 
+2.compare_model.py is not working properly please see my Assignment02-StarterCode.py where I printed performance of all three model
+3.ML_Lab_Assignment_2.pdf is my report 
+4.I submiited all my codes before deadline except this readme.md please consider my request
 
 ---
 
 ## 📦 Installation & Dependencies
 
 * Mention all the related instructions for installation of related packages for running your code here.
+
 
 ---
 
