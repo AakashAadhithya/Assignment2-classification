@@ -159,6 +159,8 @@ class XGBoostClassifier:
         y_pred = self._sigmoid(y_pred)
         return (y_pred >= 0.5).astype(int)
     def _extract_row_col_diag_means(self,df):
+        if isintance(df,np.ndarray):
+            df = pd.Dataframe(df)
         n_samples = len(df)
         features = np.zeros((n_samples, 28 + 28 + 55 + 55))
         
@@ -239,3 +241,4 @@ if __name__ == '__main__':
     disp.plot(cmap='Blues', values_format='d')
     plt.title("Confusion Matrix")
     plt.show()
+
