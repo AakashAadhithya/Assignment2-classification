@@ -102,6 +102,9 @@ class DecisionTreeClassifier:
 
         left_idxs = X[:, best_feat] <= best_thresh
         right_idxs = X[:, best_feat] > best_thresh
+        if len(left_idxs) == 0 or len(right_idxs) == 0:
+            leaf_value = Counter(y).most_common(1)[0][0]
+            return DecisionTreeNode(value=leaf_value)
         left = self._grow_tree(X[left_idxs], y[left_idxs], depth + 1)
         right = self._grow_tree(X[right_idxs], y[right_idxs], depth + 1)
         return DecisionTreeNode(best_feat, best_thresh, left, right)
@@ -234,4 +237,5 @@ if __name__ == "__main__":
 
     for model, name in models:
         evaluate_model(model, Xtrain, ytrain, Xval, yval, name)
+
 
